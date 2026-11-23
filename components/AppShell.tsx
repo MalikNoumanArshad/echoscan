@@ -8,6 +8,7 @@ import {
   Microscope, Tags, Layers, BarChart3, FlaskConical, Boxes, Settings2, ScrollText, Menu, X, LogOut, Search, ChevronDown, MoreHorizontal, Lock,
 } from "lucide-react";
 import { Logo, Toasts } from "./ui";
+import InstallApp from "./InstallApp";
 import { useStore, fmtDateTime } from "@/lib/store";
 import { DEMO_ACCOUNTS } from "@/lib/mock-data";
 import type { Role } from "@/lib/types";
@@ -199,6 +200,7 @@ export default function AppShell({ role, children }: { role: Role; children: Rea
             </div>
           </form>
           <div ref={popRef} className="ml-auto flex items-center gap-1">
+            <InstallApp variant="icon" />
             <div className="relative">
               <button
                 className="relative rounded-xl p-2 text-muted hover:bg-surface2"
@@ -305,7 +307,7 @@ export default function AppShell({ role, children }: { role: Role; children: Rea
       </div>
 
       {/* Mobile bottom navigation */}
-      <nav className="no-print fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-surface/95 backdrop-blur lg:hidden">
+      <nav className="no-print fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
         {mobileMain.map((it) => {
           const Icon = it.icon;
           const active = isActive(pathname, it.href, root);

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { User, Stethoscope, BrainCircuit, Loader2, Eye, EyeOff } from "lucide-react";
 import AuthLayout from "@/components/AuthLayout";
+import InstallApp from "@/components/InstallApp";
 import { useStore } from "@/lib/store";
 import { DEMO_ACCOUNTS } from "@/lib/mock-data";
 import type { Role } from "@/lib/types";
@@ -89,6 +90,7 @@ export default function LoginPage() {
           {loading && <Loader2 className="h-4 w-4 animate-spin" />} Sign in as {ROLES.find((r) => r.role === role)!.label}
         </button>
       </form>
+      <div className="mt-4 flex justify-center"><InstallApp /></div>
       <p className="mt-6 text-center text-sm text-muted">
         New to EchoScan? <Link href="/register" className="font-medium text-medblue">Create an account</Link>
       </p>

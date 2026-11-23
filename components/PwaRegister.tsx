@@ -2,11 +2,13 @@
 
 import { useEffect } from "react";
 
-/** Registers the minimal service worker (offline fallback) in production builds only. */
+/** Registers the service worker in production builds (dev skips it to avoid stale caches). */
 export default function PwaRegister() {
   useEffect(() => {
     if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return;
-    navigator.serviceWorker.register("/sw.js").catch(() => {});
+    const onLoad = () => navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {});
+    if (document.readyState === "complete") onLoad();
+    else window.addEventListener("load", onLoad, { once: true });
   }, []);
   return null;
 }

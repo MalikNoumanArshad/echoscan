@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, User, Stethoscope, BrainCircuit, Upload, FileCheck2, Wand2, Gauge, Tags, Layers, Ruler, Database, MonitorSmartphone, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { Logo, Disclaimer } from "@/components/ui";
+import InstallApp from "@/components/InstallApp";
 import EchoImage from "@/components/EchoImage";
 import { useStore } from "@/lib/store";
 import { DEMO_ACCOUNTS } from "@/lib/mock-data";
@@ -47,6 +48,8 @@ export default function Landing() {
             <a href="#trust" className="hover:text-ink">Privacy & Safety</a>
           </nav>
           <div className="flex items-center gap-2">
+            <InstallApp variant="icon" className="sm:hidden" />
+            <InstallApp className="hidden sm:inline-flex" />
             <Link href="/login" className="btn-ghost hidden sm:inline-flex">Sign in</Link>
             <Link href="/login" className="btn-primary">Try the demo</Link>
           </div>
@@ -74,6 +77,7 @@ export default function Landing() {
                 Launch demo <ArrowRight className="h-4 w-4" />
               </Link>
               <a href="#portals" className="btn border border-white/20 px-5 py-3 text-white hover:bg-white/10">Explore portals</a>
+              <InstallApp variant="hero" />
             </div>
             <p className="mt-6 text-xs text-slate-400">Educational & research use only. Not a clinically validated diagnostic tool.</p>
           </div>
