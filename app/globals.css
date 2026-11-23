@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+.theme-light {
+  --canvas: 244 247 250;
+  --surface: 255 255 255;
+  --surface2: 248 250 252;
+  --line: 226 232 240;
+  --ink: 20 38 59;
+  --muted: 100 116 139;
+}
+.theme-dark {
+  --canvas: 11 21 33;
+  --surface: 19 33 50;
+  --surface2: 24 41 61;
+  --line: 35 54 77;
+  --ink: 226 232 240;
+  --muted: 140 160 184;
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+}
+body {
+  @apply bg-canvas text-ink antialiased;
+}
+
+@layer components {
+  .card { @apply bg-surface border border-line rounded-2xl shadow-card; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-primary { @apply btn bg-medblue text-white hover:bg-medblue-600; }
+  .btn-teal { @apply btn bg-teal text-white hover:bg-teal-600; }
+  .btn-ghost { @apply btn border border-line bg-surface text-ink hover:bg-surface2; }
+  .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
+  .btn-sm { @apply px-3 py-1.5 text-xs rounded-lg; }
+  .input { @apply w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-medblue/40 focus:border-medblue; }
+  .label { @apply block text-xs font-medium text-muted mb-1; }
+  .h-page { @apply text-xl md:text-2xl font-semibold text-ink; }
+  .demo-tag { @apply inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-400/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-700; }
+  .theme-dark .demo-tag { @apply text-amber-300; }
+  .th { @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted; }
+  .td { @apply px-4 py-3 text-sm text-ink; }
+}
+
+.fade-in { animation: fade 0.25s ease-out; }
+@keyframes fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+  .print-area { box-shadow: none !important; border: none !important; }
+}

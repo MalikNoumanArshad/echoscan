@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EchoScan — Offline</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #F4F7FA; color: #14263B; font-family: system-ui, sans-serif; padding: 16px; }
+  .c { background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; padding: 32px; max-width: 380px; text-align: center; }
+  p { color: #64748B; font-size: 14px; line-height: 1.5; }
+  button { background: #2878B8; color: #fff; border: 0; border-radius: 12px; padding: 10px 18px; font-weight: 600; cursor: pointer; }
+</style>
+</head>
+<body>
+  <div class="c">
+    <img src="/icon.svg" width="48" height="48" alt="" />
+    <h1 style="font-size:20px">You're offline</h1>
+    <p>EchoScan needs a connection to upload and analyse scans. Previously viewed pages may be unavailable.</p>
+    <button onclick="location.reload()">Try again</button>
+  </div>
+</body>
+</html>
